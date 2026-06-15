@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuanLyDoAnDeadline", "QuanLyDoAnDeadline\QuanLyDoAnDeadline.csproj", "{D253B5D0-058E-4CAC-9D79-26AA69810AFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KanbanServerConsole", "KanbanServerConsole\KanbanServerConsole.csproj", "{568F64F9-B76F-481D-BFCD-59DC0638B7B0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D253B5D0-058E-4CAC-9D79-26AA69810AFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D253B5D0-058E-4CAC-9D79-26AA69810AFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D253B5D0-058E-4CAC-9D79-26AA69810AFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D253B5D0-058E-4CAC-9D79-26AA69810AFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{568F64F9-B76F-481D-BFCD-59DC0638B7B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{568F64F9-B76F-481D-BFCD-59DC0638B7B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{568F64F9-B76F-481D-BFCD-59DC0638B7B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{568F64F9-B76F-481D-BFCD-59DC0638B7B0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1949777F-D560-4187-8426-5D6319F48DD7}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,72 @@
+﻿<Window x:Class="QuanLyDoAnDeadline.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hệ thống Quản lý Đồ án &amp; Deadline" Height="450" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <StackPanel x:Name="LoginForm" Visibility="Visible" VerticalAlignment="Center">
+            <TextBlock Text="ĐĂNG NHẬP" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20" Foreground="#1F4E78"/>
+
+            <TextBlock Text="Tên đăng nhập:" Margin="0,5,0,2"/>
+            <TextBox x:Name="txtUser" Height="30" VerticalContentAlignment="Center" KeyDown="Login_KeyDown"/>
+
+            <TextBlock Text="Mật khẩu:" Margin="0,10,0,2"/>
+            <PasswordBox x:Name="txtPass" Height="30" VerticalContentAlignment="Center" KeyDown="Login_KeyDown"/>
+
+            <Button Content="Đăng Nhập" Height="35" Margin="0,20,0,10" Background="#2F75B5" Foreground="White" FontWeight="Bold" Click="BtnLogin_Click"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Chưa có tài khoản? "/>
+                <TextBlock Text="Đăng ký ngay" Foreground="Blue" Cursor="Hand" MouseLeftButtonDown="LinkRegister_Click" Margin="0,0,15,0"/>
+                <TextBlock Text="Quên mật khẩu?" Foreground="Red" Cursor="Hand" MouseLeftButtonDown="LinkForgot_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel x:Name="RegisterForm" Visibility="Collapsed" VerticalAlignment="Center">
+            <TextBlock Text="ĐĂNG KÝ TÀI KHOẢN" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15" Foreground="#1F4E78"/>
+
+            <TextBlock Text="Tên đăng nhập:" Margin="0,5,0,2"/>
+            <TextBox x:Name="txtRegUser" Height="25" VerticalContentAlignment="Center" KeyDown="Register_KeyDown"/>
+
+            <TextBlock Text="Email khôi phục:" Margin="0,5,0,2"/>
+            <TextBox x:Name="txtRegEmail" Height="25" VerticalContentAlignment="Center" KeyDown="Register_KeyDown"/>
+
+            <TextBlock Text="Mật khẩu:" Margin="0,5,0,2"/>
+            <PasswordBox x:Name="txtRegPass" Height="25" VerticalContentAlignment="Center" KeyDown="Register_KeyDown"/>
+
+            <Button Content="Đăng Ký" Height="30" Margin="0,15,0,5" Background="#2F75B5" Foreground="White" Click="BtnRegisterSubmit_Click"/>
+            <Button Content="Quay lại Đăng nhập" Height="25" Background="Gray" Foreground="White" Click="BtnBackToLogin_Click"/>
+        </StackPanel>
+
+        <StackPanel x:Name="ForgotPasswordForm" Visibility="Collapsed" VerticalAlignment="Center">
+            <TextBlock Text="KHÔI PHỤC MẬT KHẨU" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15" Foreground="#1F4E78"/>
+
+            <TextBlock Text="Nhập Email của bạn:" Margin="0,5,0,2"/>
+            <TextBox x:Name="txtForgotEmail" Height="25" VerticalContentAlignment="Center" KeyDown="Forgot_KeyDown"/>
+
+            <Button x:Name="btnSendOTP" Content="Gửi mã xác nhận" Height="30" Margin="0,10,0,10" Click="BtnSendOTP_Click"/>
+
+            <StackPanel x:Name="OTPZone" Visibility="Collapsed">
+                <TextBlock Text="Nhập mã OTP (6 số từ Gmail): " Margin="0,5,0,2" FontWeight="Bold"/>
+                <TextBox x:Name="txtOTP" Height="25" VerticalContentAlignment="Center" KeyDown="OTP_KeyDown"/>
+                <Button Content="Xác nhận mã OTP" Height="30" Margin="0,10,0,5" Background="Green" Foreground="White" Click="BtnVerifyOTP_Click"/>
+            </StackPanel>
+
+            <Button Content="Quay lại Đăng nhập" Height="25" Margin="0,5,0,0" Background="Gray" Foreground="White" Click="BtnBackToLogin_Click"/>
+        </StackPanel>
+
+        <StackPanel x:Name="ResetPasswordForm" Visibility="Collapsed" VerticalAlignment="Center">
+            <TextBlock Text="ĐẶT LẠI MẬT KHẨU" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15" Foreground="#1F4E78"/>
+
+            <TextBlock Text="Mật khẩu mới:" Margin="0,5,0,2"/>
+            <PasswordBox x:Name="txtNewPass" Height="25" VerticalContentAlignment="Center" KeyDown="Reset_KeyDown"/>
+
+            <TextBlock Text="Xác nhận mật khẩu:" Margin="0,10,0,2"/>
+            <PasswordBox x:Name="txtConfirmPass" Height="25" VerticalContentAlignment="Center" KeyDown="Reset_KeyDown"/>
+
+            <Button Content="Cập nhật mật khẩu" Height="30" Margin="0,20,0,5" Background="Green" Foreground="White" Click="BtnSubmitNewPassword_Click"/>
+            <Button Content="Hủy bỏ" Height="25" Background="Gray" Foreground="White" Click="BtnBackToLogin_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
