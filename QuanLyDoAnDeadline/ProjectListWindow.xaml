@@ -5,6 +5,14 @@
         WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
 
     <Window.Resources>
+        <SolidColorBrush x:Key="BgMain" Color="#F4F5F7"/>
+        <SolidColorBrush x:Key="BgCard" Color="White"/>
+        <SolidColorBrush x:Key="BgColumn" Color="#EBECF0"/>
+        <SolidColorBrush x:Key="BgInput" Color="White"/>
+        <SolidColorBrush x:Key="TextMain" Color="Black"/>
+        <SolidColorBrush x:Key="TextTitle" Color="#1F4E78"/>
+        <SolidColorBrush x:Key="BorderMain" Color="#DCDCDC"/>
+
         <Storyboard x:Key="FadeInTransition">
             <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3"/>
             <ThicknessAnimation Storyboard.TargetProperty="Margin" From="0,20,0,0" To="0,0,0,0" Duration="0:0:0.3">
@@ -43,7 +51,7 @@
         </Storyboard>
 
         <DataTemplate x:Key="ProjectTemplate">
-            <Border Margin="10" Padding="15" Background="White" CornerRadius="8" BorderBrush="#DCDCDC" BorderThickness="1" Width="240" Cursor="Hand" MouseLeftButtonUp="ProjectCard_Click">
+            <Border Margin="10" Padding="15" Background="{DynamicResource BgCard}" CornerRadius="8" BorderBrush="{DynamicResource BorderMain}" BorderThickness="1" Width="240" Cursor="Hand" MouseLeftButtonUp="ProjectCard_Click">
                 <Border.Effect>
                     <DropShadowEffect Color="Gray" Opacity="0.2" BlurRadius="5" ShadowDepth="2"/>
                 </Border.Effect>
@@ -64,18 +72,18 @@
                     </EventTrigger>
                 </Border.Triggers>
                 <StackPanel>
-                    <TextBlock Text="{Binding ProjectName}" FontWeight="Bold" FontSize="18" Foreground="#1F4E78" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock Text="{Binding ProjectName}" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource TextTitle}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                     <TextBlock Text="{Binding DisplayDeadline}" FontSize="13" Foreground="Gray" Margin="0,0,0,15"/>
                     <Grid>
-                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" Height="15" Background="#E0E0E0" Foreground="{Binding ProgressColor}" BorderThickness="0"/>
-                        <TextBlock Text="{Binding DisplayProgress}" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" Height="15" Background="{DynamicResource BgColumn}" Foreground="{Binding ProgressColor}" BorderThickness="0"/>
+                        <TextBlock Text="{Binding DisplayProgress}" Foreground="{DynamicResource TextMain}" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                     </Grid>
                 </StackPanel>
             </Border>
         </DataTemplate>
 
         <DataTemplate x:Key="TaskTemplate">
-            <Border Margin="0,0,0,10" Padding="10" Background="White" CornerRadius="5" BorderBrush="#DCDCDC" BorderThickness="1" RenderTransformOrigin="0.5,0.5" Cursor="Hand" MouseLeftButtonUp="TaskCard_Click">
+            <Border Margin="0,0,0,10" Padding="10" Background="{DynamicResource BgCard}" CornerRadius="5" BorderBrush="{DynamicResource BorderMain}" BorderThickness="1" RenderTransformOrigin="0.5,0.5" Cursor="Hand" MouseLeftButtonUp="TaskCard_Click">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Border.RenderTransform>
@@ -83,10 +91,10 @@
                     <DropShadowEffect Color="Gray" Opacity="0.2" BlurRadius="5" ShadowDepth="2"/>
                 </Border.Effect>
                 <StackPanel Background="Transparent">
-                    <TextBlock Text="{Binding TaskName}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding TaskName}" Foreground="{DynamicResource TextMain}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap"/>
                     <Grid Margin="0,8,0,5">
-                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" Height="14" Background="#E0E0E0" Foreground="{Binding ProgressColor}" BorderThickness="0"/>
-                        <TextBlock Text="{Binding DisplayProgress}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Black" FontWeight="Bold"/>
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" Height="14" Background="{DynamicResource BgColumn}" Foreground="{Binding ProgressColor}" BorderThickness="0"/>
+                        <TextBlock Text="{Binding DisplayProgress}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextMain}" FontWeight="Bold"/>
                     </Grid>
                     <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
                         <Border Background="#E1F5FE" CornerRadius="3" Padding="5,2" Margin="0,0,10,0">
@@ -105,7 +113,7 @@
         </ContextMenu>
     </Window.Resources>
 
-    <Grid Background="#F4F5F7">
+    <Grid Background="{DynamicResource BgMain}">
 
         <Grid x:Name="ViewProjectList" Visibility="Visible">
             <Grid.RowDefinitions>
@@ -113,13 +121,14 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <Grid Background="White">
-                <Border BorderBrush="#DCDCDC" BorderThickness="0,0,0,1"/>
-                <TextBlock Text="CÁC ĐỒ ÁN ĐANG THAM GIA" FontSize="22" FontWeight="Bold" Foreground="#1F4E78" VerticalAlignment="Center" Margin="30,0"/>
+            <Grid Background="{DynamicResource BgCard}">
+                <Border BorderBrush="{DynamicResource BorderMain}" BorderThickness="0,0,0,1"/>
+                <TextBlock Text="CÁC ĐỒ ÁN ĐANG THAM GIA" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextTitle}" VerticalAlignment="Center" Margin="30,0"/>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,30,0">
-                    <Button Content="+ Tạo Đồ Án Mới" Margin="0,0,25,0" Padding="15,8" Background="#5AAC44" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="BtnOpenCreateProject_Click"/>
-                    <TextBlock x:Name="txtWelcome_List" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="15" FontWeight="Bold"/>
+                    <Button x:Name="BtnThemeList" Content="🌙 Tối" Margin="0,0,15,0" Padding="10,6" Background="Transparent" BorderThickness="1" BorderBrush="{DynamicResource BorderMain}" Foreground="{DynamicResource TextMain}" Cursor="Hand" Click="BtnToggleTheme_Click"/>
+                    <Button Content="+ Tạo Đồ Án Mới" Margin="0,0,15,0" Padding="15,8" Background="#5AAC44" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="BtnOpenCreateProject_Click"/>
+                    <TextBlock x:Name="txtWelcome_List" Foreground="{DynamicResource TextMain}" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="15" FontWeight="Bold"/>
                     <Grid Width="45" Height="45" Cursor="Hand" MouseLeftButtonDown="Avatar_Click">
                         <Ellipse Fill="#2F75B5"/>
                         <Ellipse x:Name="elAvatar_List" Fill="Transparent"/>
@@ -146,17 +155,18 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <Grid Background="White">
-                <Border BorderBrush="#DCDCDC" BorderThickness="0,0,0,1"/>
+            <Grid Background="{DynamicResource BgCard}">
+                <Border BorderBrush="{DynamicResource BorderMain}" BorderThickness="0,0,0,1"/>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="30,0">
                     <Button Content="← Quay lại sảnh" Margin="0,0,20,0" Padding="15,8" Background="Gray" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="BtnBackToList_Click"/>
-                    <TextBlock x:Name="txtProjectTitle" Text="BẢNG CÔNG VIỆC: TÊN ĐỒ ÁN" FontSize="22" FontWeight="Bold" Foreground="#1F4E78" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtProjectTitle" Text="BẢNG CÔNG VIỆC: TÊN ĐỒ ÁN" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextTitle}" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,30,0">
-                    <Button Content="👥 Thành viên" Margin="0,0,25,0" Padding="10,6" Background="#E1F5FE" Foreground="#0277BD" FontWeight="Bold" Cursor="Hand" Click="BtnShowMembers_Click"/>
+                    <Button x:Name="BtnThemeBoard" Content="🌙 Tối" Margin="0,0,15,0" Padding="10,6" Background="Transparent" BorderThickness="1" BorderBrush="{DynamicResource BorderMain}" Foreground="{DynamicResource TextMain}" Cursor="Hand" Click="BtnToggleTheme_Click"/>
+                    <Button Content="👥 Thành viên" Margin="0,0,15,0" Padding="10,6" Background="#E1F5FE" Foreground="#0277BD" FontWeight="Bold" Cursor="Hand" Click="BtnShowMembers_Click"/>
 
-                    <TextBlock x:Name="txtWelcome_Board" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="15" FontWeight="Bold"/>
+                    <TextBlock x:Name="txtWelcome_Board" Foreground="{DynamicResource TextMain}" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="15" FontWeight="Bold"/>
                     <Grid Width="45" Height="45" Cursor="Hand" MouseLeftButtonDown="Avatar_Click">
                         <Ellipse Fill="#2F75B5"/>
                         <Ellipse x:Name="elAvatar_Board" Fill="Transparent"/>
@@ -172,37 +182,37 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0" Background="#EBECF0" Margin="10" CornerRadius="8" Padding="15">
+                <Border Grid.Column="0" Background="{DynamicResource BgColumn}" Margin="10" CornerRadius="8" Padding="15">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Text="CẦN LÀM (TO-DO)" FontWeight="Bold" Margin="0,0,0,15" Foreground="#172B4D"/>
+                        <TextBlock Text="CẦN LÀM (TO-DO)" FontWeight="Bold" Margin="0,0,0,15" Foreground="{DynamicResource TextMain}"/>
                         <ListBox x:Name="listToDo" Grid.Row="1" Background="Transparent" BorderThickness="0" ItemTemplate="{StaticResource TaskTemplate}" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ContextMenu="{StaticResource TaskMenu}"/>
                         <Button Grid.Row="2" Content="+ Thêm công việc" Background="#5AAC44" Foreground="White" Height="40" Margin="0,15,0,0" FontWeight="Bold" Cursor="Hand" Click="BtnOpenAddTask_Click"/>
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="1" Background="#EBECF0" Margin="10" CornerRadius="8" Padding="15">
+                <Border Grid.Column="1" Background="{DynamicResource BgColumn}" Margin="10" CornerRadius="8" Padding="15">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Text="ĐANG LÀM (DOING)" FontWeight="Bold" Margin="0,0,0,15" Foreground="#172B4D"/>
+                        <TextBlock Text="ĐANG LÀM (DOING)" FontWeight="Bold" Margin="0,0,0,15" Foreground="{DynamicResource TextMain}"/>
                         <ListBox x:Name="listDoing" Grid.Row="1" Background="Transparent" BorderThickness="0" ItemTemplate="{StaticResource TaskTemplate}" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ContextMenu="{StaticResource TaskMenu}"/>
                     </Grid>
                 </Border>
 
-                <Border Grid.Column="2" Background="#EBECF0" Margin="10" CornerRadius="8" Padding="15">
+                <Border Grid.Column="2" Background="{DynamicResource BgColumn}" Margin="10" CornerRadius="8" Padding="15">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Text="HOÀN THÀNH (DONE)" FontWeight="Bold" Margin="0,0,0,15" Foreground="#172B4D"/>
+                        <TextBlock Text="HOÀN THÀNH (DONE)" FontWeight="Bold" Margin="0,0,0,15" Foreground="{DynamicResource TextMain}"/>
                         <ListBox x:Name="listDone" Grid.Row="1" Background="Transparent" BorderThickness="0" ItemTemplate="{StaticResource TaskTemplate}" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ContextMenu="{StaticResource TaskMenu}"/>
                     </Grid>
                 </Border>
@@ -210,7 +220,7 @@
         </Grid>
 
         <Grid x:Name="OverlayCreateProject" Visibility="Collapsed" Background="#80000000" Panel.ZIndex="100">
-            <Border x:Name="BoxCreateProject" Background="White" Width="480" Height="480" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+            <Border x:Name="BoxCreateProject" Background="{DynamicResource BgCard}" Width="480" Height="480" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Border.RenderTransform>
@@ -227,11 +237,11 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="Tên đồ án mới:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBox x:Name="txtProjectName" Grid.Row="1" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
-                    <TextBlock Grid.Row="2" Text="Hạn chót:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <DatePicker x:Name="dpProjectDeadline" Grid.Row="3" Height="30" Margin="0,0,0,15"/>
-                    <TextBlock Grid.Row="4" Text="Thêm thành viên (Username / Email):" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBlock Text="Tên đồ án mới:" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtProjectName" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Grid.Row="1" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Grid.Row="2" Text="Hạn chót:" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <DatePicker Background="White" Foreground="Black" Grid.Row="3" Height="30" Margin="0,0,0,15" x:Name="dpProjectDeadline"/>
+                    <TextBlock Grid.Row="4" Text="Thêm thành viên (Username / Email):" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
                     <Grid Grid.Row="5">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -243,10 +253,10 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBox x:Name="txtSearchUser" Height="25" VerticalContentAlignment="Center"/>
+                                <TextBox x:Name="txtSearchUser" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="25" VerticalContentAlignment="Center"/>
                                 <Button Grid.Column="1" Content="Tìm" Width="40" Margin="5,0,0,0" Click="BtnSearchUser_Click"/>
                             </Grid>
-                            <ListBox x:Name="listSearchResults" Height="140" Margin="0,10,0,0" MouseDoubleClick="AddMember_DoubleClick">
+                            <ListBox x:Name="listSearchResults" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="140" Margin="0,10,0,0" MouseDoubleClick="AddMember_DoubleClick">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
@@ -255,7 +265,7 @@
                                                 <Ellipse Fill="{Binding AvatarImageBrush}"/>
                                                 <TextBlock Text="{Binding AvatarChar}" Visibility="{Binding CharVisibility}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                                             </Grid>
-                                            <TextBlock Text="{Binding DisplayInfo}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DisplayInfo}" VerticalAlignment="Center" Foreground="{DynamicResource TextMain}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -263,7 +273,7 @@
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
                             <TextBlock Text="Đã chọn (Click đúp để xóa):" FontSize="11" Foreground="Gray"/>
-                            <ListBox x:Name="listSelectedMembers" Height="165" Margin="0,5,0,0" MouseDoubleClick="RemoveMember_DoubleClick">
+                            <ListBox x:Name="listSelectedMembers" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="165" Margin="0,5,0,0" MouseDoubleClick="RemoveMember_DoubleClick">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
@@ -272,7 +282,7 @@
                                                 <Ellipse Fill="{Binding AvatarImageBrush}"/>
                                                 <TextBlock Text="{Binding AvatarChar}" Visibility="{Binding CharVisibility}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                                             </Grid>
-                                            <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" Foreground="{DynamicResource TextMain}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -288,7 +298,7 @@
         </Grid>
 
         <Grid x:Name="OverlayAddTask" Visibility="Collapsed" Background="#80000000" Panel.ZIndex="100">
-            <Border x:Name="BoxAddTask" Background="White" Width="350" Height="250" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+            <Border x:Name="BoxAddTask" Background="{DynamicResource BgCard}" Width="350" Height="250" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Border.RenderTransform>
@@ -303,10 +313,10 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="Nội dung công việc:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBox x:Name="txtNewTaskName" Grid.Row="1" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
-                    <TextBlock Grid.Row="2" Text="Hạn chót (Deadline):" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <DatePicker x:Name="dpNewTaskDeadline" Grid.Row="3" Height="30" Margin="0,0,0,20"/>
+                    <TextBlock Text="Nội dung công việc:" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtNewTaskName" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Grid.Row="1" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Grid.Row="2" Text="Hạn chót (Deadline):" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <DatePicker Background="White" Foreground="Black" Grid.Row="3" Height="30" Margin="0,0,0,20" x:Name="dpNewTaskDeadline"/>
                     <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
                         <Button Content="Hủy bỏ" Width="80" Height="30" Margin="0,0,10,0" Background="Gray" Foreground="White" Click="BtnCancelAddTask_Click"/>
                         <Button Content="Thêm" Width="80" Height="30" Background="#5AAC44" Foreground="White" FontWeight="Bold" Click="BtnConfirmAddTask_Click"/>
@@ -316,7 +326,7 @@
         </Grid>
 
         <Grid x:Name="OverlayTaskDetails" Visibility="Collapsed" Background="#80000000" Panel.ZIndex="100">
-            <Border x:Name="BoxTaskDetails" Background="White" Width="450" Height="450" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+            <Border x:Name="BoxTaskDetails" Background="{DynamicResource BgCard}" Width="450" Height="450" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Border.RenderTransform>
@@ -331,9 +341,9 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock x:Name="txtDetailTaskName" Text="Tên công việc" FontWeight="Bold" FontSize="18" Foreground="#1F4E78" TextWrapping="Wrap" Margin="0,0,0,15"/>
-                    <TextBlock Grid.Row="1" Text="Danh sách việc con (Checklist):" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <ListBox x:Name="listSubTasks" Grid.Row="2" Margin="0,0,0,15" BorderThickness="1" BorderBrush="#DCDCDC" Padding="5" HorizontalContentAlignment="Stretch">
+                    <TextBlock x:Name="txtDetailTaskName" Text="Tên công việc" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource TextTitle}" TextWrapping="Wrap" Margin="0,0,0,15"/>
+                    <TextBlock Grid.Row="1" Text="Danh sách việc con (Checklist):" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <ListBox x:Name="listSubTasks" Background="{DynamicResource BgInput}" Grid.Row="2" Margin="0,0,0,15" BorderThickness="1" BorderBrush="{DynamicResource BorderMain}" Padding="5" HorizontalContentAlignment="Stretch">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid Margin="0,5">
@@ -342,7 +352,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <CheckBox Content="{Binding SubTaskName}" IsChecked="{Binding IsCompleted}" Checked="CheckBox_Changed" Unchecked="CheckBox_Changed" VerticalAlignment="Center" FontSize="14"/>
+                                    <CheckBox Content="{Binding SubTaskName}" Foreground="{DynamicResource TextMain}" IsChecked="{Binding IsCompleted}" Checked="CheckBox_Changed" Unchecked="CheckBox_Changed" VerticalAlignment="Center" FontSize="14"/>
 
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" Visibility="{Binding CompletedVisibility}" Margin="10,0,5,0" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding DisplayName}" FontSize="11" Foreground="Gray" VerticalAlignment="Center" Margin="0,0,5,0" MaxWidth="100" TextTrimming="CharacterEllipsis"/>
@@ -361,7 +371,7 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="txtNewSubTask" Height="30" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBox x:Name="txtNewSubTask" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="30" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
                         <Button Grid.Column="1" Content="Thêm việc" Width="80" Height="30" Background="#5AAC44" Foreground="White" Click="BtnAddSubTask_Click"/>
                     </Grid>
                     <Button Grid.Row="4" Content="Đóng" Width="100" Height="30" Background="Gray" Foreground="White" HorizontalAlignment="Center" Click="BtnCloseOverlayDetails_Click"/>
@@ -370,7 +380,7 @@
         </Grid>
 
         <Grid x:Name="OverlayProfile" Visibility="Collapsed" Background="#80000000" Panel.ZIndex="100">
-            <Border x:Name="BoxProfile" Background="White" Width="350" Height="400" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+            <Border x:Name="BoxProfile" Background="{DynamicResource BgCard}" Width="350" Height="400" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Border.RenderTransform>
@@ -383,13 +393,13 @@
                         <Ellipse x:Name="elProfileAvatar" Fill="Transparent"/>
                         <TextBlock x:Name="txtProfileAvatarChar" Text="U" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="30" FontWeight="Bold"/>
                     </Grid>
-                    <Button Content="Chọn ảnh..." Width="80" Height="25" Background="#E0E0E0" Click="BtnSelectProfileImage_Click" Margin="0,0,0,20"/>
+                    <Button Content="Chọn ảnh..." Width="80" Height="25" Background="#E0E0E0" Foreground="Black" Click="BtnSelectProfileImage_Click" Margin="0,0,0,20"/>
 
-                    <TextBlock Text="Họ và tên:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBox x:Name="txtProfileFullName" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
+                    <TextBlock Text="Họ và tên:" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtProfileFullName" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
 
-                    <TextBlock Text="Tiểu sử / Giới thiệu:" FontWeight="Bold" Margin="0,0,0,5"/>
-                    <TextBox x:Name="txtProfileBio" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,20"/>
+                    <TextBlock Text="Tiểu sử / Giới thiệu:" Foreground="{DynamicResource TextMain}" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtProfileBio" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,20"/>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button Content="Hủy" Width="80" Height="30" Margin="0,0,10,0" Background="Gray" Foreground="White" Click="BtnCancelProfile_Click"/>
@@ -400,7 +410,7 @@
         </Grid>
 
         <Grid x:Name="OverlayMembers" Visibility="Collapsed" Background="#80000000" Panel.ZIndex="100">
-            <Border x:Name="BoxMembers" Background="White" Width="450" Height="500" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+            <Border x:Name="BoxMembers" Background="{DynamicResource BgCard}" Width="450" Height="500" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Border.RenderTransform>
@@ -415,17 +425,17 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock Text="Thành viên tham gia đồ án" FontWeight="Bold" FontSize="18" Foreground="#1F4E78" Margin="0,0,0,15"/>
+                    <TextBlock Text="Thành viên tham gia đồ án" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource TextTitle}" Margin="0,0,0,15"/>
 
                     <Grid Grid.Row="1" Margin="0,0,0,10">
                         <TextBlock Text="Danh sách hiện tại:" VerticalAlignment="Center" FontWeight="Bold" Foreground="Gray"/>
                         <Button Content="+ Thêm thành viên" HorizontalAlignment="Right" Width="120" Height="30" Background="#5AAC44" Foreground="White" FontWeight="Bold" Cursor="Hand" Click="BtnOpenAddMemberOverlay_Click"/>
                     </Grid>
 
-                    <ListBox x:Name="listProjectMembers" Grid.Row="2" Margin="0,0,0,15" BorderThickness="1" BorderBrush="#DCDCDC" Padding="5" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox x:Name="listProjectMembers" Background="{DynamicResource BgInput}" Grid.Row="2" Margin="0,0,0,15" BorderThickness="1" BorderBrush="{DynamicResource BorderMain}" Padding="5" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border BorderBrush="#EEEEEE" BorderThickness="0,0,0,1" Padding="5,10">
+                                <Border BorderBrush="{DynamicResource BorderMain}" BorderThickness="0,0,0,1" Padding="5,10">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto"/>
@@ -441,7 +451,7 @@
                                         </Grid>
 
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding DisplayName}" FontWeight="Bold" FontSize="14" Foreground="#333333" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding DisplayName}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextMain}" TextTrimming="CharacterEllipsis"/>
                                             <TextBlock Text="{Binding Email}" FontSize="12" Foreground="Gray" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
 
@@ -465,7 +475,7 @@
         </Grid>
 
         <Grid x:Name="OverlayAddMember" Visibility="Collapsed" Background="#80000000" Panel.ZIndex="110">
-            <Border x:Name="BoxAddMember" Background="White" Width="480" Height="400" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+            <Border x:Name="BoxAddMember" Background="{DynamicResource BgCard}" Width="480" Height="400" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
                 <Border.RenderTransform>
                     <ScaleTransform ScaleX="1" ScaleY="1"/>
                 </Border.RenderTransform>
@@ -479,14 +489,14 @@
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="Tìm kiếm &amp; Thêm thành viên" FontWeight="Bold" FontSize="18" Foreground="#1F4E78" Margin="0,0,0,15"/>
+                    <TextBlock Text="Tìm kiếm &amp; Thêm thành viên" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource TextTitle}" Margin="0,0,0,15"/>
 
                     <Grid Grid.Row="1" Margin="0,0,0,10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBox x:Name="txtSearchNewMember" Height="30" VerticalContentAlignment="Center" Margin="0,0,10,0" Padding="5,0"/>
+                        <TextBox x:Name="txtSearchNewMember" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="30" VerticalContentAlignment="Center" Margin="0,0,10,0" Padding="5,0"/>
                         <Button Grid.Column="1" Content="Tìm kiếm" Width="80" Height="30" Background="#2F75B5" Foreground="White" Cursor="Hand" Click="BtnSearchNewMember_Click"/>
                     </Grid>
 
@@ -497,7 +507,7 @@
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0" Margin="0,0,5,0">
                             <TextBlock Text="Kết quả (Click đúp để chọn):" FontSize="11" Foreground="Gray" Margin="0,0,0,5"/>
-                            <ListBox x:Name="listSearchNewMemberResults" Height="180" MouseDoubleClick="AddMemberToProject_DoubleClick">
+                            <ListBox x:Name="listSearchNewMemberResults" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="180" MouseDoubleClick="AddMemberToProject_DoubleClick">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
@@ -506,7 +516,7 @@
                                                 <Ellipse Fill="{Binding AvatarImageBrush}"/>
                                                 <TextBlock Text="{Binding AvatarChar}" Visibility="{Binding CharVisibility}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                                             </Grid>
-                                            <TextBlock Text="{Binding DisplayInfo}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DisplayInfo}" VerticalAlignment="Center" Foreground="{DynamicResource TextMain}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
@@ -514,7 +524,7 @@
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="5,0,0,0">
                             <TextBlock Text="Sẽ thêm (Click đúp để xóa):" FontSize="11" Foreground="Gray" Margin="0,0,0,5"/>
-                            <ListBox x:Name="listSelectedNewMembers" Height="180" MouseDoubleClick="RemoveMemberFromProject_DoubleClick">
+                            <ListBox x:Name="listSelectedNewMembers" Background="{DynamicResource BgInput}" Foreground="{DynamicResource TextMain}" Height="180" MouseDoubleClick="RemoveMemberFromProject_DoubleClick">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" Margin="0,5">
@@ -523,7 +533,7 @@
                                                 <Ellipse Fill="{Binding AvatarImageBrush}"/>
                                                 <TextBlock Text="{Binding AvatarChar}" Visibility="{Binding CharVisibility}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
                                             </Grid>
-                                            <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" Foreground="{DynamicResource TextMain}"/>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>

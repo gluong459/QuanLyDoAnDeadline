@@ -24,41 +24,45 @@ namespace QuanLyDoAnDeadline
             this.Loaded += MainWindow_Loaded;
         }
 
-        private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            this.IsEnabled = false;
-            this.Title = "Đang quét mạng LAN để tìm Máy chủ (1-5 giây)...";
+            this.Title = "Đang quét mạng LAN để tìm Máy chủ...";
 
-            using var udpClient = new UdpClient();
-            udpClient.Client.Bind(new IPEndPoint(IPAddress.Any, 8888));
-
-            try
+            // Chạy ngầm việc quét Server liên tục để không làm đơ giao diện
+            _ = Task.Run(async () =>
             {
-                var receiveTask = udpClient.ReceiveAsync();
-                var timeoutTask = Task.Delay(5000);
-
-                var completedTask = await Task.WhenAny(receiveTask, timeoutTask);
-                if (completedTask == receiveTask)
+                try
                 {
-                    var result = receiveTask.Result;
-                    string message = Encoding.UTF8.GetString(result.Buffer);
+                    using var udpClient = new UdpClient();
+                    udpClient.Client.Bind(new IPEndPoint(IPAddress.Any, 8888));
 
-                    if (message == "KANBAN_SERVER_HERE")
+                    // Vòng lặp quét liên tục mỗi 2s cho đến khi bắt được IP Server
+                    while (string.IsNullOrEmpty(GlobalServerIP))
                     {
-                        GlobalServerIP = result.RemoteEndPoint.Address.ToString();
+                        var receiveTask = udpClient.ReceiveAsync();
+                        var timeoutTask = Task.Delay(2000);
 
-                        GlobalConnectionString = $@"Data Source={GlobalServerIP},1433;Initial Catalog=QuanLyDoAnDeadline;User ID=sa;Password=123456;Encrypt=False;";
+                        var completedTask = await Task.WhenAny(receiveTask, timeoutTask);
+                        if (completedTask == receiveTask)
+                        {
+                            var result = receiveTask.Result;
+                            string message = Encoding.UTF8.GetString(result.Buffer);
 
-                        this.Title = $"Đã kết nối Máy chủ: {GlobalServerIP}";
-                        this.IsEnabled = true;
-                        return;
+                            if (message == "KANBAN_SERVER_HERE")
+                            {
+                                GlobalServerIP = result.RemoteEndPoint.Address.ToString();
+                                GlobalConnectionString = $@"Data Source={GlobalServerIP},1433;Initial Catalog=QuanLyDoAnDeadline;User ID=sa;Password=123456;Encrypt=False;";
+
+                                Application.Current.Dispatcher.Invoke(() => {
+                                    this.Title = $"Đã kết nối Máy chủ: {GlobalServerIP}";
+                                });
+                                break; // Tìm thấy rồi thì thoát vòng lặp quét ngầm
+                            }
+                        }
                     }
                 }
-            }
-            catch { }
-
-            MessageBox.Show("Không tìm thấy Máy chủ!", "Lỗi kết nối!", MessageBoxButton.OK, MessageBoxImage.Error);
-            Application.Current.Shutdown();
+                catch { }
+            });
         }
 
         private void Login_KeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) BtnLogin_Click(sender, new RoutedEventArgs()); }
@@ -78,6 +82,9 @@ namespace QuanLyDoAnDeadline
 
         private void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
+            // Ném lỗi ngay nếu chưa kết nối được Server
+            if (string.IsNullOrEmpty(GlobalServerIP)) { MessageBox.Show("Lỗi kết nối!\nKhông tìm thấy Máy chủ!", "Lỗi kết nối", MessageBoxButton.OK, MessageBoxImage.Error); return; }
+
             string username = txtUser.Text.Trim(); string password = txtPass.Password;
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) { MessageBox.Show("Vui lòng nhập đầy đủ tài khoản và mật khẩu!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
 
@@ -106,6 +113,9 @@ namespace QuanLyDoAnDeadline
 
         private void BtnRegisterSubmit_Click(object sender, RoutedEventArgs e)
         {
+            // Ném lỗi ngay nếu chưa kết nối được Server
+            if (string.IsNullOrEmpty(GlobalServerIP)) { MessageBox.Show("Lỗi kết nối!\nKhông tìm thấy Máy chủ!", "Lỗi kết nối", MessageBoxButton.OK, MessageBoxImage.Error); return; }
+
             string username = txtRegUser.Text.Trim(); string email = txtRegEmail.Text.Trim(); string password = txtRegPass.Password;
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password)) { MessageBox.Show("Vui lòng điền đầy đủ thông tin đăng ký!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
 
@@ -135,6 +145,9 @@ namespace QuanLyDoAnDeadline
 
         private void BtnSendOTP_Click(object sender, RoutedEventArgs e)
         {
+            // Ném lỗi ngay nếu chưa kết nối được Server
+            if (string.IsNullOrEmpty(GlobalServerIP)) { MessageBox.Show("Lỗi kết nối!\nKhông tìm thấy Máy chủ!", "Lỗi kết nối", MessageBoxButton.OK, MessageBoxImage.Error); return; }
+
             emailTarget = txtForgotEmail.Text.Trim();
             if (string.IsNullOrEmpty(emailTarget)) { MessageBox.Show("Vui lòng nhập Email để nhận mã!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
 
@@ -170,6 +183,8 @@ namespace QuanLyDoAnDeadline
 
         private void BtnSubmitNewPassword_Click(object sender, RoutedEventArgs e)
         {
+            if (string.IsNullOrEmpty(GlobalServerIP)) { MessageBox.Show("Lỗi kết nối!\nKhông tìm thấy Máy chủ!", "Lỗi kết nối", MessageBoxButton.OK, MessageBoxImage.Error); return; }
+
             string newPass = txtNewPass.Password; string confirmPass = txtConfirmPass.Password;
             if (string.IsNullOrEmpty(newPass) || string.IsNullOrEmpty(confirmPass)) { MessageBox.Show("Vui lòng nhập đầy đủ mật khẩu!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
             if (newPass != confirmPass) { MessageBox.Show("Mật khẩu xác nhận không khớp!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error); return; }

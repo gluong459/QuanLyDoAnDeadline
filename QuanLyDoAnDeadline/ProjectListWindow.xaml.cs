@@ -217,6 +217,8 @@ namespace QuanLyDoAnDeadline
         private int selectedTaskIDForDetails = 0;
         private string selectedAvatarPath = "";
 
+        private bool isDarkMode = false;
+
         private ObservableCollection<UserItem> searchResults = new ObservableCollection<UserItem>();
         private ObservableCollection<UserItem> selectedMembers = new ObservableCollection<UserItem>();
 
@@ -268,6 +270,35 @@ namespace QuanLyDoAnDeadline
             });
 
             try { await hubConnection.StartAsync(); } catch { }
+        }
+
+        private void BtnToggleTheme_Click(object sender, RoutedEventArgs e)
+        {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode)
+            {
+                this.Resources["BgMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#121212"));
+                this.Resources["BgCard"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E"));
+                this.Resources["BgColumn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#252525"));
+                this.Resources["BgInput"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#333333"));
+                this.Resources["TextMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E0E0E0"));
+                this.Resources["TextTitle"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#90CAF9"));
+                this.Resources["BorderMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#444444"));
+                BtnThemeList.Content = "☀️ Sáng";
+                BtnThemeBoard.Content = "☀️ Sáng";
+            }
+            else
+            {
+                this.Resources["BgMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4F5F7"));
+                this.Resources["BgCard"] = new SolidColorBrush(Colors.White);
+                this.Resources["BgColumn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#EBECF0"));
+                this.Resources["BgInput"] = new SolidColorBrush(Colors.White);
+                this.Resources["TextMain"] = new SolidColorBrush(Colors.Black);
+                this.Resources["TextTitle"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1F4E78"));
+                this.Resources["BorderMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DCDCDC"));
+                BtnThemeList.Content = "🌙 Tối";
+                BtnThemeBoard.Content = "🌙 Tối";
+            }
         }
 
         private void ShowOverlay(Grid overlay, Border box)
