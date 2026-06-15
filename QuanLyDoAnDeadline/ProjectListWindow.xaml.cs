@@ -277,27 +277,29 @@ namespace QuanLyDoAnDeadline
             isDarkMode = !isDarkMode;
             if (isDarkMode)
             {
-                this.Resources["BgMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#121212"));
-                this.Resources["BgCard"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E"));
-                this.Resources["BgColumn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#252525"));
-                this.Resources["BgInput"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#333333"));
-                this.Resources["TextMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E0E0E0"));
-                this.Resources["TextTitle"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#90CAF9"));
-                this.Resources["BorderMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#444444"));
-                BtnThemeList.Content = "☀️ Sáng";
-                BtnThemeBoard.Content = "☀️ Sáng";
+                this.Resources["BgMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F3F3F3"));
+                this.Resources["BgCard"] = new SolidColorBrush(Colors.White);
+                this.Resources["BgColumn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#EAEAEA"));
+                this.Resources["BgInput"] = new SolidColorBrush(Colors.White);
+                this.Resources["TextMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E"));
+                this.Resources["TextTitle"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#005A9E")); // Xanh đậm
+                this.Resources["BorderMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#CCCCCC"));
+                this.Resources["AccentBtn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#0078D7"));
+                BtnThemeList.Content = "🌙 Sáng";
+                BtnThemeBoard.Content = "🌙 Sáng";
             }
             else
             {
-                this.Resources["BgMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4F5F7"));
-                this.Resources["BgCard"] = new SolidColorBrush(Colors.White);
-                this.Resources["BgColumn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#EBECF0"));
-                this.Resources["BgInput"] = new SolidColorBrush(Colors.White);
-                this.Resources["TextMain"] = new SolidColorBrush(Colors.Black);
-                this.Resources["TextTitle"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1F4E78"));
-                this.Resources["BorderMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#DCDCDC"));
-                BtnThemeList.Content = "🌙 Tối";
-                BtnThemeBoard.Content = "🌙 Tối";
+                this.Resources["BgMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E"));
+                this.Resources["BgCard"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#252526"));
+                this.Resources["BgColumn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2D2D30"));
+                this.Resources["BgInput"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E1E1E"));
+                this.Resources["TextMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#D4D4D4"));
+                this.Resources["TextTitle"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#4EC9B0"));
+                this.Resources["BorderMain"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#3F3F46"));
+                this.Resources["AccentBtn"] = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#007ACC"));
+                BtnThemeList.Content = "💡 Tối";
+                BtnThemeBoard.Content = "💡 Tối";
             }
         }
 
